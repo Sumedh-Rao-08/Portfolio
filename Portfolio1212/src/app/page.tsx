@@ -1,0 +1,38 @@
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { FeatureCards } from "@/components/FeatureCards";
+import { AboutSection } from "@/components/AboutSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { ContactSection } from "@/components/ContactSection";
+import { Footer } from "@/components/Footer";
+import { LeavesBackground } from "@/components/LeavesBackground";
+import { DynamicSidebar } from "@/components/DynamicSidebar";
+
+export default function Home() {
+  return (
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-main)] selection:bg-[var(--accent-leaf)] selection:text-white bg-texture-grid overflow-x-hidden">
+      {/* Dynamic drifting leaves & glowing spores canvas */}
+      <LeavesBackground />
+
+      {/* Atmospheric ambient glows */}
+      <div className="ambient-glow-1" aria-hidden="true" />
+      <div className="ambient-glow-2" aria-hidden="true" />
+
+      {/* Floating Dynamic Sidebar Dock */}
+      <DynamicSidebar />
+
+      {/* Page Content */}
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          <Hero />
+          <FeatureCards />
+          <AboutSection />
+          <ProjectsSection />
+          <ContactSection />
+        </main>
+        <Footer />
+      </div>
+    </div>
+  );
+}
