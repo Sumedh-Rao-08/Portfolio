@@ -9,6 +9,8 @@ import {
   Mail,
   Sun,
   Moon,
+  Volume2,
+  VolumeX,
   Sparkles,
   Pin,
   PinOff,
@@ -19,6 +21,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/Icons";
+import { isSoundEnabled, setSoundEnabled, playPrimaryClick } from "@/utils/sound";
 
 interface NavItem {
   id: string;
@@ -34,6 +37,7 @@ export function DynamicSidebar() {
   const [isPinned, setIsPinned] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [soundOn, setSoundOn] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
 
@@ -43,6 +47,12 @@ export function DynamicSidebar() {
     setMounted(true);
     const isDark = document.documentElement.classList.contains("dark");
     setTheme(isDark ? "dark" : "light");
+    setSoundOn(isSoundEnabled());
+
+    const handleSoundSync = () => {
+      setSoundOn(isSoundEnabled());
+    };
+    window.addEventListener("sound-toggle", handleSoundSync);
 
     // ScrollSpy to highlight active section in sidebar
     const sections = ["hero", "about", "projects", "contact"];
@@ -58,7 +68,10 @@ export function DynamicSidebar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("sound-toggle", handleSoundSync);
+    };
   }, []);
 
   // Global mousemove detector for the screen edge (within 24px of left edge)
@@ -106,6 +119,15 @@ export function DynamicSidebar() {
       } catch (err) {
         console.debug(err);
       }
+    }
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    if (next) {
+      playPrimaryClick();
     }
   };
 
@@ -264,6 +286,28 @@ export function DynamicSidebar() {
                 {/* Tooltip */}
                 <span className="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-xl border border-[var(--border-active)] bg-[var(--bg-surface-solid)]/98 backdrop-blur-2xl text-xs font-semibold text-[var(--text-main)] whitespace-nowrap opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 z-50 shadow-xl">
                   {theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                </span>
+              </button>
+            )}
+
+            {/* Sound Effects Switcher Button */}
+            {mounted && (
+              <button
+                type="button"
+                onClick={toggleSound}
+                className="group relative flex items-center justify-center w-11 h-11 rounded-2xl text-[var(--text-main)] bg-[var(--bg-canvas)]/60 hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-subtle)] transition-all focus-ring cursor-pointer"
+                aria-label={soundOn ? "Mute interface sound effects" : "Enable interface sound effects"}
+                aria-pressed={soundOn}
+              >
+                {soundOn ? (
+                  <Volume2 className="w-5 h-5 text-[var(--accent-leaf)] group-hover:scale-110 transition-transform" />
+                ) : (
+                  <VolumeX className="w-5 h-5 text-[var(--text-subtle)] group-hover:scale-110 transition-transform" />
+                )}
+
+                {/* Tooltip */}
+                <span className="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-xl border border-[var(--border-active)] bg-[var(--bg-surface-solid)]/98 backdrop-blur-2xl text-xs font-semibold text-[var(--text-main)] whitespace-nowrap opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 z-50 shadow-xl">
+                  {soundOn ? "Sound Effects: ON" : "Sound Effects: MUTED"}
                 </span>
               </button>
             )}

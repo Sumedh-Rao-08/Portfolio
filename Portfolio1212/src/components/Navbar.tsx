@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
 import { Menu, X, Leaf } from "lucide-react";
 
 const navLinks = [
@@ -28,7 +29,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
           ? "bg-[var(--bg-canvas)]/85 backdrop-blur-md border-b border-[var(--border-subtle)] shadow-sm"
           : "bg-[var(--bg-canvas)]/60 backdrop-blur-sm border-b border-transparent"
@@ -39,7 +40,7 @@ export function Navbar() {
           {/* Logo / Name on left */}
           <Link
             href="#"
-            className="group flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-[var(--text-main)] focus-ring rounded-lg px-2 py-1 -ml-2 transition-colors"
+            className="group flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-[var(--text-main)] focus-ring rounded-lg px-2 py-1 -ml-2 transition-colors interactive-hover-shadow"
             aria-label="Sumedh Portfolio Home"
           >
             <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--accent-leaf-subtle)] text-[var(--accent-leaf)] border border-[var(--border-subtle)] group-hover:scale-105 motion-safe:transition-transform">
@@ -50,25 +51,27 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation Links & Theme Toggle */}
+          {/* Desktop Navigation Links, Sound Toggle & Theme Toggle */}
           <nav className="hidden md:flex items-center gap-1 sm:gap-2" aria-label="Main Navigation">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-subtle)] focus-ring transition-all duration-200"
+                className="px-4 py-2 text-sm font-medium rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-subtle)] focus-ring transition-all duration-200 interactive-hover-shadow"
               >
                 {link.name}
               </a>
             ))}
 
-            <div className="pl-3 ml-2 border-l border-[var(--border-subtle)] flex items-center">
+            <div className="pl-3 ml-2 border-l border-[var(--border-subtle)] flex items-center gap-2">
+              <SoundToggle />
               <ThemeToggle />
             </div>
           </nav>
 
           {/* Mobile Right Controls */}
           <div className="flex items-center gap-2 md:hidden">
+            <SoundToggle />
             <ThemeToggle />
             <button
               type="button"

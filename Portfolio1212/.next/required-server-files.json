@@ -105,7 +105,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\EpicGames\\Programs_\\Portfolio",
+    "outputFileTracingRoot": "C:\\EpicGames\\Programs_\\Portfolio\\Portfolio1212",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -334,14 +334,14 @@
     "htmlLimitedBots": "[\\w-]+-Google|Google-[\\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
-    "repoRoot": "C:\\EpicGames\\Programs_\\Portfolio",
+    "repoRoot": "C:\\EpicGames\\Programs_\\Portfolio\\Portfolio1212",
     "turbopack": {
-      "root": "C:\\EpicGames\\Programs_\\Portfolio"
+      "root": "C:\\EpicGames\\Programs_\\Portfolio\\Portfolio1212"
     },
     "distDirRoot": ".next",
     "supportsImmutableAssets": false
   },
-  "appDir": "C:\\EpicGames\\Programs_\\Portfolio",
+  "appDir": "C:\\EpicGames\\Programs_\\Portfolio\\Portfolio1212",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",
