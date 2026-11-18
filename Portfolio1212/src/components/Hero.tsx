@@ -3,11 +3,7 @@
 import { personalInfo } from "@/data/portfolioData";
 import { ArrowDown, Mail, Code2, Compass } from "lucide-react";
 
-interface HeroProps {
-  isIntroRunning?: boolean;
-}
-
-export function Hero({ isIntroRunning = false }: HeroProps) {
+export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -38,9 +34,7 @@ export function Hero({ isIntroRunning = false }: HeroProps) {
 
           <h1
             id="hero-heading"
-            className={`hero-focal-name text-[clamp(3.5rem,13vw,11.5rem)] font-serif font-extrabold tracking-tight leading-[0.92] select-none break-normal transition-opacity duration-300 ${
-              isIntroRunning ? "opacity-0" : "opacity-100"
-            }`}
+            className="hero-focal-name text-[clamp(3.5rem,13vw,11.5rem)] font-serif font-extrabold tracking-tight leading-[0.92] select-none break-normal"
           >
             {personalInfo.name}
           </h1>
